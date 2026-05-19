@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Gestion Fruits</title>
+</head>
+<body>
+
+<h1>Gestion des Fruits</h1>
+
+<form method="POST" action="/ajouter_fruit">
+    <input name="nom" placeholder="Nom">
+    <input name="origine" placeholder="Origine">
+    <input name="prix_achat" placeholder="Prix achat">
+    <input name="prix_vente" placeholder="Prix vente">
+    <input name="unite" placeholder="Unité">
+    <button type="submit">Ajouter</button>
+</form>
+
+<hr>
+
+<table border="1">
+<tr>
+<th>ID</th>
+<th>Nom</th>
+<th>Origine</th>
+<th>Prix Achat</th>
+<th>Prix Vente</th>
+<th>Unité</th>
+<th>Actions</th>
+</tr>
+
+{% for fruit in fruits %}
+<tr>
+<td>{{ fruit[0] }}</td>
+<td>{{ fruit[1] }}</td>
+<td>{{ fruit[2] }}</td>
+<td>{{ fruit[3] }}</td>
+<td>{{ fruit[4] }}</td>
+<td>{{ fruit[5] }}</td>
+<td>
+<a href="/modifier_fruit/{{ fruit[0] }}">Modifier</a>
+<a href="/supprimer_fruit/{{ fruit[0] }}">Supprimer</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/dashboard">Retour Dashboard</a>
+
+</body>
+</html>
